@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ROBLOX ADVENTURE WORLD</title>
+  <link rel="icon" href="https://via.placeholder.com/32x32?text=R" />
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background: linear-gradient(135deg, #2b004f, #4b008e, #0b0b0b, #3a3a3a, #f5d742);color:#ffffff;}
+    .wrap{max-width:1100px;margin:auto;padding:20px}
+    header{display:flex;align-items:center;gap:14px}
+    .logo img{width:80px;height:80px;border-radius:12px;object-fit:cover}
+    h1{margin:0;font-size:22px;color:#c9c9ff;}
+    .card{background:#111;padding:20px;border-radius:12px;margin-top:20px}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+    .feature{background:#181818;padding:12px;border-radius:10px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+    .gallery img{width:100%;border-radius:10px}
+    .btn{padding:10px 20px;background:#4b008e;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer;transition:0.3s;box-shadow:0 0 8px #b38bff, 0 0 15px #8050ff;} 
+.btn:hover{box-shadow:0 0 12px #d6b6ff, 0 0 22px #a67bff, 0 0 32px #7f54ff;transform:scale(1.05);}
+      /* Avatar Jump Animation */
+    .avatar-box{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:120px;height:120px;z-index:5}
+    .avatar-box img{width:100%;height:100%;object-fit:contain;animation:jump 0.9s infinite ease-in-out}
+
+    @keyframes jump{
+      0%{transform:translateY(0) rotate(0deg)}
+      40%{transform:translateY(-55px) rotate(-12deg)}
+      100%{transform:translateY(0) rotate(0deg)}
+    }
+    /* Avatar Jump Animation */
+    .avatar-box{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:120px;height:140px;z-index:5;}
+    .avatar-box img{width:100%;height:120px;object-fit:contain;animation:jump 0.9s infinite ease-in-out;}
+
+    /* Shadow under avatar */
+    .avatar-shadow{width:100px;height:20px;background:rgba(0,0,0,0.55);filter:blur(6px);border-radius:50%;position:absolute;bottom:0;left:10px;animation:shadowScale 0.9s infinite ease-in-out;}
+
+    @keyframes jump{
+      0%{transform:translateY(0) rotate(0deg)}
+      40%{transform:translateY(-55px) rotate(-12deg)}
+      100%{transform:translateY(0) rotate(0deg)}
+    }
+
+    @keyframes shadowScale{
+      0%{transform:scale(1);opacity:0.55}
+      40%{transform:scale(0.6);opacity:0.3}
+      100%{transform:scale(1);opacity:0.55}
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Avatar Jump Animation Element -->
+    <div class="avatar-box">
+      <img id="avatarJump" src="https://via.placeholder.com/200x200?text=Avatar" alt="Avatar Roblox" />
+      <div class="avatar-shadow"></div>
+    </div>
+    <header>
+      <div class="logo">
+        <img src="https://via.placeholder.com/200x200?text=Roblox+Logo" />
+      </div>
+      <div>
+        <h1>ROBLOX ADVENTURE WORLD</h1>
+        <small>Website fan-made Roblox</small>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2{color:#ffffff;font-size:20px;}>Tentang Roblox</h2>
+      <p>Roblox adalah platform game di mana pemain dapat membuat dan memainkan dunia sendiri. Website ini menampilkan info dasar, fitur, dan logo awal.</p>
+
+      <div class="features">
+        <div class="feature">Multiplayer & Sosial</div>
+        <div class="feature">Custom Avatar</div>
+        <div class="feature">Ribuan Dunia</div>
+        <div class="feature">Level & Badge</div>
+      </div>
+
+      <h3{color:#e6e6ff;font-size:18px;}>Galeri</h3>
+      <div class="gallery">
+        <img src="https://via.placeholder.com/400x240?text=World+1" />
+        <img src="https://via.placeholder.com/400x240?text=World+2" />
+        <img src="https://via.placeholder.com/400x240?text=World+3" />
+      </div>
+
+      <button class="btn" onclick="window.open('https://www.roblox.com/', '_blank')">Play Now</button>
+    </section>
+
+    <section class="card">
+      <h3>Logo Awal Roblox</h3>
+      <img src="https://via.placeholder.com/150x150?text=Logo+Awal" style="border-radius:10px" />
+    </section>
+  </div>
+  <audio id="jumpSound" src="https://www.myinstants.com/media/sounds/boing.mp3"></audio>
+
+  <script>
+    const avatar = document.getElementById('avatarJump');
+    const sound = document.getElementById('jumpSound');
+
+    avatar.addEventListener('animationiteration', function(){
+        sound.currentTime = 0;
+        sound.play();
+    });
+  </script>
+</body>
+</html>
